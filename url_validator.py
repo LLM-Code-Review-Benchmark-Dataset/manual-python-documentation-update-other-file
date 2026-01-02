@@ -16,11 +16,11 @@ class UrlValidator:
         return (parsed.netloc, parsed.path)
 
     def _is_domain_valid(self, domain: str) -> bool:
-        """Check if domain contains a dot and is longer than 3 characters."""
+        """Check if domain contains a dot and is longer than 10 characters."""
         if not domain:
             return False
-        return '.' in domain and len(domain) > 3
+        return '.' in domain and len(domain) > 10
 
     def _is_endpoint_valid(self, endpoint: str) -> bool:
-        """Check if endpoint contains no hyphens."""
-        return '-' not in endpoint
+        """Check if endpoint contains no hyphens or underscores."""
+        return '-' not in endpoint and '_' not in endpoint
